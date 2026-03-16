@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_website_form_portal_journal" model="ir.ui.view">
+        <field name="name">website.form.portal.journal</field>
+        <field name="model">website</field>
+        <field name="inherit_id" ref="website.view_website_form"/>
+        <field name="arch" type="xml">
+            <notebook position="inside">
+                <page string="Portal Invoices" name="page_portal_invoices">
+                    <group string="Allowed Journals">
+                        <field name="portal_invoice_journal_ids"
+                               widget="many2many_tags"
+                               options="{'no_create': True}"
+                               nolabel="1"/>
+                    </group>
+                </page>
+            </notebook>
+        </field>
+    </record>
+
+</odoo>
