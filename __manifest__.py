@@ -1,6 +1,6 @@
 {
     'name': 'Portal Invoice Journal Filter',
-    'version': '18.0.1.0.0',
+    'version': '17.0.1.0.0',
     'summary': 'Restrict portal invoices visibility by journal per website',
     'category': 'Accounting/Accounting',
     "author": "Be OnlyOne",
