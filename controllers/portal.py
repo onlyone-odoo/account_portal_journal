@@ -11,11 +11,16 @@ class PortalAccountJournal(PortalAccount):
 
         If no journals are configured (empty field), returns an empty domain
         so all invoices are shown (default behaviour).
+        Uses sudo() to read website config because portal users have no read
+        access to account.journal; we only need the IDs for the domain.
         """
         website = getattr(request, 'website', None)
-        if website and website.portal_invoice_journal_ids:
-            return [('journal_id', 'in', website.portal_invoice_journal_ids.ids)]
-        return []
+        if not website:
+            return []
+        journal_ids = website.sudo().portal_invoice_journal_ids.ids
+        if not journal_ids:
+            return []
+        return [('journal_id', 'in', journal_ids)]
 
     def _prepare_home_portal_values(self, counters):
         values = super()._prepare_home_portal_values(counters)
